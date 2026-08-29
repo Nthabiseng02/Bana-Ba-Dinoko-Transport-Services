@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Now - Bana Ba Dinoko Transport</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+  *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        img{
+            max-width: 100%;
+            height: auto;
+        }
+        body{
+            background: #0a0f14;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 0 20px;
+            overflow-x: hidden;
+            margin: 0;
+
+        }
+
+        header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            border-bottom: 1px solid #1f2a33;
+            position: relative;
+            flex-wrap: wrap;
+            
+        }
+
+        .logo{
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .logo i{
+            color: #ffcc00;
+            font-size: 20px;
+        }
+
+        .logo span{
+            color: #ffcc00 ;
+        }
+
+
+
+        .menu-btn{
+            background: #1a252f;
+            border: 1px solid #2f3d4a;
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: #ffcc00;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .dropdown-menu{
+    display: none;
+    position: absolute;  
+    top: 60px;
+    right: 5%;
+    padding: 15px ;
+    gap: 10px;
+    background: #1a252f;
+    flex-direction: column;
+    border-radius: 10px;
+
+}
+
+.dropdown-menu a {
+    display: block ;
+    padding: 12px 20px;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.dropdown-menu a:hover{
+    background: #ffcc00; 
+    color: #0a0f14;
+}
+   
+
+  .container { padding: 20px; max-width: 600px; margin: 0 auto; }
+
+  .breadcrumb { font-size: 13px; color: #9aa4b2; margin-bottom: 15px; }
+  .breadcrumb span { color: #ffcc00; }
+
+  h1 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+  .subtitle { color: #9aa4b2; font-size: 14px; line-height: 1.6; margin-bottom: 25px; }
+
+  .progress { display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; }
+  .step {
+    width: 35px; height: 35px; border-radius: 50%;
+    border: 2px solid #2f3d4a; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px; color: #9aa4b2; background: #0a0f14;
+  }
+  .step.active {
+    background: #ffcc00; color: #0a0f14; border-color: #ffcc00;
+    box-shadow: 0 0 15px rgba(255,204,0,0.4);
+  }
+  .line { flex: 1; height: 2px; background: #2f3d4a; margin: 0 5px; }
+
+  .form-card {
+    background: #111a22;
+    border: 1px solid #1f2a33;
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .form-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 18px; font-weight: 700; margin-bottom: 20px;
+    padding-bottom: 15px; border-bottom: 1px solid #1f2a33;
+  }
+  .form-title i { color: #ffcc00; }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block; font-size: 12px; font-weight: 700;
+    color: #ffcc00; letter-spacing: 1px; margin-bottom: 8px;
+  }
+
+   .btn-group { display: flex; flex-direction: column; gap: 10px; }
+  .service-btn {
+    background: #0a0f14; border: 1px solid #2f3d4a; color: white;
+    padding: 14px; border-radius: 10px; font-weight: 600; cursor: pointer;
+    transition: 0.3s;
+  }
+  .service-btn.active { background: #ffcc00; color: #0a0f14; border-color: #ffcc00; }
+
+  .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-top: 1px solid #1f2a33; }
+  .toggle-info h4 { font-size: 15px; margin-bottom: 4px; }
+  .toggle-info p { font-size: 12px; color: #9aa4b2; }
+  .switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #2f3d4a; transition: .4s; border-radius: 34px; }
+  .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+  input:checked + .slider { background-color: #ffcc00; }
+  input:checked + .slider:before { transform: translateX(24px); }
+
+  .btn-primary {
+    width: 100%; background: #ffcc00; color: #0a0f14; border: none;
+    padding: 16px; border-radius: 12px; font-weight: 800; font-size: 16px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-back { background: none; border: none; color: #9aa4b2; margin-top: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+  .help-card { background: #111a22; border: 1px solid #1f2a33; border-radius: 16px; padding: 20px; }
+  .help-card h3 { margin-bottom: 8px; }
+  .help-card p { font-size: 13px; color: #9aa4b2; line-height: 1.6; }
+  .whatsapp { position: fixed; bottom: 20px; right: 20px; width: 55px; height: 55px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; text-decoration: none; }
+
+  .input-box {
+    position: relative;
+    background: #0a0f14;
+    border: 1px solid #2f3d4a;
+    border-radius: 10px;
+    display: flex; align-items: center;
+    padding: 0 12px;
+  }
+  .input-box i { color: #ffcc00; font-size: 16px; }
+  .input-box input {
+    background: transparent; border: none; color: white;
+    padding: 14px 10px; width: 100%; outline: none; font-size: 14px;
+  }
+  .input-box input::placeholder { color: #5a6b7a; }
+
+  .whatsapp {
+    position: fixed; bottom: 20px; right: 20px;
+    width: 55px; height: 55px; background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 28px; text-decoration: none;
+  }
+
+   
+
+.assist-card {
+    background: #111a22; border: 1px solid #1f2a33;
+    border-radius: 16px; padding: 20px; margin-bottom: 20px;
+  }
+  .assist-card h2 { font-size: 22px; margin-bottom: 10px; }
+  .assist-card p { font-size: 14px; color: #9aa4b2; line-height: 1.6; margin-bottom: 20px; }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 18px;
+  }
+  .contact-icon {
+    width: 40px; height: 40px; background: #1a252f;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: #ffcc00; font-size: 16px;
+  }
+  .contact-text label { font-size: 11px; color: #ffcc00; font-weight: 700; letter-spacing: 1px; }
+  .contact-text a { color: white; text-decoration: none; font-size: 15px; font-weight: 600; }
+  .contact-text a:hover { color: #ffcc00; }
+
+  .map {
+    border-radius: 16px; overflow: hidden; border: 1px solid #1f2a33;
+    height: 250px; margin-top: 15px;
+  }
+  .map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) invert(0.9); }
+
+   @media (max-width:480px){
+
+    header{
+        padding: 12px 15px;
+
+    }
+    .logo{
+        font-size: 13px;
+    }
+    .logo i{
+        font-size: 16px;
+    }
+  }
+
+  
+</style>
+</head>
+<body>
+
+  <header>
+            <div class="logo">
+                <i class="fa-solid fa-car"></i>
+                Bana Ba Dinoko <span>Transport Services</span>
+            </div>
+            <button class="menu-btn" onclick="toggleMenu()"> <i class="fa-solid fa-bars"></i></button>
+
+            <div class="dropdown-menu" id="menu">
+                <a href="index.html">Home</a>
+                <a href="fleett.html">Fleet</a>
+                <a href="contact.html">Contact</a>
+
+            </div>
+        </header>
+
+  <div class="container">
+    <div class="breadcrumb">Home > <span>Booking & Quote</span></div>
+
+
+    <section id="step1" class="booking-step">
+
+    <h1>Book Now</h1>
+    <p class="subtitle">
+      Seamless airport transfers designed around your arrival, 
+      with private and corporate travel available when you need more.
+    </p>
+
+    <div class="progress">
+      <div class="step active">1</div>
+      <div class="line"></div>
+      <div class="step">2</div>
+      <div class="line"></div>
+      <div class="step">3</div>
+      <div class="line"></div>
+      <div class="step">4</div>
+    </div>
+
+    
+    <div class="form-card">
+      <div class="form-title">
+        <i class="fa-solid fa-route"></i> Step 1: Trip Details
+      </div>
+
+      <div class="form-group">
+        <label>PICKUP LOCATION</label>
+        <div class="input-box">
+          <i class="fa-solid fa-location-dot"></i>
+          <input type="text" placeholder="Enter pickup address or airport" id="pickup">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>DROP-OFF LOCATION</label>
+        <div class="input-box">
+          <i class="fa-solid fa-flag-checkered"></i>
+          <input type="text" placeholder="Enter destination address" id="dropoff" >
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>PICKUP DATE</label>
+        <div class="input-box">
+          <i class="fa-solid fa-calendar"></i>
+          <input type="date" id="date">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>PICKUP TIME</label>
+        <div class="input-box">
+          <i class="fa-solid fa-clock"></i>
+          <input type="time" id="time">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>PASSENGERS</label>
+        <div class="input-box">
+          <i class="fa-solid fa-user-group"></i>
+          <select id="passengers">
+            <option >1 Passenger</option>
+             <option >2 Passengers</option>
+            <option >3 Passengers</option>
+            <option >4 Passengers</option>
+            <option >5+ Passengers</option>
+
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+      <label>SERVICE TYPE</label>
+      <div class="btn-group">
+        <button class="service-btn active" onclick="selectService('One Way',this)" >One Way</button>
+        <button class="service-btn" onclick="selectService('Return',this)">Return</button>
+      </div>
+    </div>
+
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <h4>Add Deep Bin Trailer</h4>
+        <p>Require extra luggage space? Add a trailer for only R300 per day.</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="trailer">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <button class="btn-primary"  onclick="saveStep1()">
+      Continue to Vehicle Quotes <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  
+    
+    <button class="btn-back" onclick="window.location.href='fleett.html'">
+      <i class="fa-solid fa-arrow-left"></i> Return
+    </button>
+
+    
+  
+
+  </div>
+
+</section>
+
+  
+
+  <div class="assist-card">
+      <h2>Need Assistance?</h2>
+      <p>Our concierge team is available 24/7 to assist with your airport transfer or any special travel requests.</p>
+
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+        <div class="contact-text">
+          <label>CALL US</label><br>
+          <a href="tel:0681609071">0681609071</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fa-solid fa-at"></i></div>
+        <div class="contact-text">
+          <label>EMAIL</label><br>
+          <a href="mailto:ngwako184@gmail.com">ngwako184@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div class="contact-text">
+          <label>HEADQUARTERS</label><br>
+          <span>Pretoria, Gauteng</span>
+        </div>
+      </div>
+
+      <!-- Google Map -->
+      <div class="map">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d229230.123!2d28.0473!3d-25.7479!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e95619b827cc525%3A0x5b8e5b5b5b5b5b5b!2sPretoria%2C%20South%20Africa!5e0!3m2!1sen!2sza!4v1234567890"
+          allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+ 
+
+
+
+
+
+
+ <footer>
+                    <style>
+                        footer{
+                            background: #0a0f14;
+                            border-top: 1px solid #1f2a33;
+                            padding: 40px 20px 20px;
+                            text-align: center;
+                            margin-top: 40px;
+                        }
+
+                        .footer-contact{
+                            margin: 20px 0;
+                        }
+
+                        .footer-contact a{
+                            color: white;
+                            text-decoration: none;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 10px;
+                            margin: 15px 0;
+                            font-size: 15px;
+                            font-weight: 500;
+                        }
+
+                        .footer-contact i{
+                            color: #ffcc00;
+                            font-size: 16px;
+                        }
+
+                        .copyright{
+                            color: #6b7682;
+                            font-size: 13px;
+                            margin: 20px 0;
+                        }
+
+                        .service-area{
+                            color: #6b7682;
+                            font-size: 12px;
+                            font-weight: 700;
+                            letter-spacing: 1.5px;
+                            margin-top: 20px;
+                            padding-top: 20px;
+                            border-top: 1px solid #1f2a33;
+                        }
+                    </style>
+
+            <div class="footer-contact">
+                <a href="tel:0681609017"><i class="fa-solid fa-phone"></i> 0681609071</a>
+                <a href="mailto:ngwako184@gmail.com"><i class="fa-solid fa-at"></i>ngwako184@gmail.com</a>
+
+            </div>
+
+            <p class="copyright"> 2026 Bana Ba Dinoko Transport. All rights reserved.
+
+            </p>
+            <p class="service-areas"> SERVING PRETORIA, JOHANNESBURG & SURROUNDING AREAS
+
+            </p>
+            </footer>
+  <a href="https://wa.me/27605809899" target="_blank" class="whatsapp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+
+      
+   
+
+
+   <script>
+
+       function toggleMenu(){
+                        const menu = document.getElementById("menu");
+
+        if(menu.style.display === "block"){
+            menu.style.display = "none"
+        }
+        else{
+            menu.style.display ="block"
+        }
+                    }
+
+                      document.addEventListener("click", 
+                    function(event){
+                        const menu = document.getElementById("menu");
+                        const btn = document.querySelector(".menu-btn");
+                        if (!menu.contains(event.target)&& !btn.contains(event.target)){
+                            menu.style.display ="none"
+                        }
+                    });
+
+                    let service = 'One Way';
+
+         function selectService(type,btn){
+
+                service = type;
+
+          localStorage.setItem('serviceType', type);
+          document.querySelectorAll('.service-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+         } 
+         
+        
+         
+         function selectVehicle(name,price){
+          localStorage.setItem('vehicle', name);
+          localStorage.setItem('price', price);
+         }
+      
+                  
+
+   
+                  
+
+
+function saveStep1(){
+
+
+   localStorage.setItem('pickup', document.getElementById('pickup').value);
+  localStorage.setItem('dropoff', document.getElementById('dropoff').value);
+  localStorage.setItem('date', document.getElementById('date').value);
+  localStorage.setItem('time', document.getElementById('time').value);
+
+      localStorage.setItem('passengers', document.getElementById('passengers').value);
+
+
+const activeBtn = document.querySelector('.service-btn.active');
+const service = activeBtn? activeBtn.innerText : 'One Way';
+localStorage.setItem('serviceType', service);
+
+  const trailerChecked = document.getElementById('trailer').checked;
+         localStorage.setItem('trailer', trailerChecked? 'Yes +R300' : 'No');
+
+
+  window.location.href='booking.html';
+}
+
+
+
+
+
+      
+        
+      
+
+   
+                  
+
+
+
+
+
+
+
+                </script>
+</body>
+</html>
+
+
+

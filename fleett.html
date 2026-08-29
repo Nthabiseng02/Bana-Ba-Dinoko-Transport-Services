@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bana Ba Dinoko Transport Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+       *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        img{
+            max-width: 100%;
+            height: auto;
+        }
+        body{
+            background: #0a0f14;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 0 20px;
+            overflow-x: hidden;
+            margin: 0;
+
+        }
+
+        header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            border-bottom: 1px solid #1f2a33;
+            position: relative;
+            flex-wrap: wrap;
+            
+        }
+
+        .logo{
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .logo i{
+            color: #ffcc00;
+            font-size: 20px;
+        }
+
+        .logo span{
+            color: #ffcc00 ;
+        }
+
+
+
+        .menu-btn{
+            background: #1a252f;
+            border: 1px solid #2f3d4a;
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: #ffcc00;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .dropdown-menu{
+    display: none;
+    position: absolute;  
+    top: 60px;
+    right: 5%;
+    padding: 15px ;
+    gap: 10px;
+    background: #1a252f;
+    flex-direction: column;
+    border-radius: 10px;
+
+}
+
+.dropdown-menu a {
+    display: block ;
+    padding: 12px 20px;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.dropdown-menu a:hover{
+    background: #ffcc00; 
+    color: #0a0f14;
+}
+
+       
+
+        .container{
+            padding-top: 60px 0;
+             max-width: 100%;
+             margin: 0;
+
+        
+
+        }
+
+        .badge{
+             display: inline-flex;
+           align-items: center;
+            gap: 6px;
+            border: 1px solid #ffcc00;
+            color: #ffcc00;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .badge .dot{
+            width: 6px;
+            height: 6px;
+            background: #ffcc00;
+            border-radius: 50%;
+        }
+
+        h1{
+            font-size: 48px;
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+
+        h1 i{
+            font-style: italic;
+            color: #ffcc00;
+        }
+
+        .subtitle{
+            opacity: 0.8;
+            color: #9aa4b2;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .subb{
+            color: #9aa4b2;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 550px;
+            margin-bottom: 16px;
+        }
+
+        .stats{
+          display: flex;
+            gap: 1px;
+            margin-bottom: 10px;
+                flex-wrap: wrap;
+            
+            
+        }
+
+       
+
+        .stat h2{
+            font-size: 32px;
+            color: #ffcc00;
+              margin: 0;
+
+        }
+
+        .stat p{
+            font-size: 12px;
+            margin: 0;
+             opacity: 0.7;
+            color: #9aa4b2;
+
+        }
+
+        .divider{
+            width: 1px;
+            background: #2f3d4a;
+            height: 40px;
+
+
+        }
+
+        .butn{
+            background: #ffcc00;
+            color: #0a0f14;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .vehicle-info{
+           
+            border-radius: 16px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        
+        }
+
+        .vehicle-card{
+            background: #111a22;
+            border-radius: 16px;
+            padding: 20px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .vehicle-img{
+            background: white;
+            padding: 20px;
+            text-align: center;
+            
+        }
+
+        .vehicle-img img{
+            width: 100%;
+            height: 250px;
+            display: block;
+            object-fit: cover;
+            
+        }
+
+        .vehicle-iinfo{
+            padding: 20px;
+        }
+
+        .vehicle-header{
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+
+        }
+
+        .vehicle-header h3{
+            font-size: 22px;
+            margin: 0;
+      }
+
+    
+        .verified{
+            color: #ffcc00;
+            font-size: 20px;
+        }
+
+        .vehicle-desc{
+                        color: #9aa4b2;
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+
+        .vehicle-specs{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        
+
+        .spec{
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: bold;
+        }
+
+        .spec i{
+            color: #ffcc00;
+        }
+
+        .btn-check{
+            background: #ffcc00;
+            color: #0a0f14;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+       
+       
+
+      
+
+        .whatsapp{
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 55px;
+            height: 55px;
+            background: #26d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            text-decoration: none;
+        }
+
+        @media(max-width:480px){
+
+    header{
+        padding: 12px 15px;
+
+    }
+    .logo{
+        font-size: 13px;
+    }
+    .logo i{
+        font-size: 16px;
+    }
+
+            .container{
+               padding: 40px 15px;
+            }
+            h1{
+                font-size: 32px;
+            }
+            .stats{
+                
+                gap: 15px;
+                flex-wrap: wrap;
+                
+            }
+
+            .vehicle-card{
+                padding: 15px;
+                margin: 10px;
+            }
+            
+            .divider{
+                display: none;
+            }
+            .vehicle-img img{
+                height: auto;
+                width: 100%;
+                max-height: 200px;
+                object-fit: stretch;
+
+            }
+            .vehicle-specs{
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+            .btn-check{
+                width: 100%;
+                padding: 12px;
+                font-size: 16px;
+            }
+            .whatsapp{
+                bottom: 90px;
+            }
+           
+        }
+
+    </style>
+</head>
+<body>
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-car"></i>
+                Bana Ba Dinoko <span>Transport Services</span>
+            </div>
+            <button class="menu-btn" onclick="toggleMenu()"> <i class="fa-solid fa-bars"></i></button>
+
+            <div class="dropdown-menu" id="menu">
+                <a href="index.html">Home</a>
+                <a href="fleett.html">Fleet</a>
+                <a href="contact.html">Contact</a>
+
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="badge">
+                <div class="dot"></div>
+                FLAGSHIP SHOWCASE
+
+            </div>
+            <h1>Our <br><i>Fleet</i></h1>
+            
+
+            <p class="subtitle">
+                Travel in comfort with Professional drivers and curated courtesy pack,
+                including bottled water, wet wipes and charging ports.
+                
+
+            </p>
+
+            <div class="stats">
+                <div class="stat">
+                    <h2>24/7</h2>
+                    <p>AVAILABILITY</p>
+
+                </div>
+                <div class="divider"></div>
+                <div class="stat">
+                    <h2>VIP</h2>
+                    <p>SERVICE LEVEL</p>
+                     <button class="butn">All Vehicles</button>
+
+                </div>
+                
+                   
+
+                      <div class="vehicle-info">
+                    <div class="vehicle-img">
+                        <img src="images/7seater ertiga.webp" alt="">
+
+
+                    </div>
+                    <div class="vehicle-iinfo">
+                        <div class="vehicle-header">
+                            <h3>Suzuki Ertiga 7-Seater</h3>
+                            <i class="fa-solid fa-circle- check verified"></i>
+                        </div>
+                        <p class="vehicle-desc">
+                            Perfect for airport transfers,families, and executive travel.
+                        </p>
+                        <div class="vehicle-specs">
+                            <div class="spec"> <i class="fa=solid fa-user"></i> <i>
+                                5 Passengers
+                            </i>
+                            </div>
+                            <button class="btn-check" onclick="window.location.href='contact.html'">
+                                                            CHECK AVAILABILITY
+
+                            </button>
+                            
+                        </div>
+
+                    </div>
+
+                     <div class="vehicle-info">
+                    <div class="vehicle-img">
+                        <img src="images/9seater quantum.webp" alt="">
+
+
+                    </div>
+                    <div class="vehicle-iinfo">
+                        <div class="vehicle-header">
+                            <h3>Luxury 9-Seater</h3>
+                            <i class="fa-solid fa-circle- check verified"></i>
+                        </div>
+                        <p class="vehicle-desc">
+                            Ideal for group airport transfers and corporate teams.
+                        </p>
+                        <div class="vehicle-specs">
+                            <div class="spec"> <i class="fa=solid fa-user"></i> <i>
+                                7 Passengers
+                            </i>
+                            </div>
+                            <button class="btn-check" onclick="window.location.href='contact.html'">
+                                                            CHECK AVAILABILITY
+
+                            </button>
+                            
+                        </div>
+
+                    </div>
+
+                     <div class="vehicle-info">
+                    <div class="vehicle-img">
+                        <img src="images/toyota corolla.webp" alt="">
+
+
+                    </div>
+                    <div class="vehicle-iinfo">
+                        <div class="vehicle-header">
+                            <h3>Toyota 5-Seater</h3>
+                            <i class="fa-solid fa-circle- check verified"></i>
+                        </div>
+                        <p class="vehicle-desc">
+                            Premium executive sedan for discerning travellers and corporate professionals.
+                        </p>
+                        <div class="vehicle-specs">
+                            <div class="spec"> <i class="fa=solid fa-user"></i> <i>
+                                3 Passengers
+                            </i>
+                            </div>
+                            <button class="btn-check" onclick="window.location.href='contact.html'">
+                                                            CHECK AVAILABILITY
+
+                            </button>
+                            
+                        </div>
+
+                    </div>
+                      <div class="vehicle-info">
+                    <div class="vehicle-img">
+                        <img src="images/toyota quantum.webp" alt="">
+
+
+                    </div>
+                    <div class="vehicle-iinfo">
+                        <div class="vehicle-header">
+                            <h3>Toyota-Quantum 15-Seater</h3>
+                            <i class="fa-solid fa-circle- check verified"></i>
+                        </div>
+                        <p class="vehicle-desc">
+                            Spacious for large group, corporate shuttles, and special events.
+                        </p>
+                        <div class="vehicle-specs">
+                            <div class="spec"> <i class="fa=solid fa-user"></i> <i>
+                                15 Passengers
+                            </i>
+                            </div>
+                            <button class="btn-check" onclick="window.location.href='contact.html'">
+                                                            CHECK AVAILABILITY
+
+                            </button>
+                            
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+                
+                </div>
+            
+           
+                   
+
+        </div>
+        </div>
+        </div>
+        </div>
+        
+
+         <div class="badge">
+                <div class="dot"></div>
+                PREMIUM FLEET
+
+            </div>
+            <h1>
+                Ready to <br>
+                Experience <span class="italic">Fleet</span> <br>
+                <span class="italic">Excellence</span>
+            </h1>
+
+            <p class="subb">
+                Our growing fleet is ready for your next <br>
+                journey. Whether you're travelling for <br>
+                business, leisure, or the airport, you can <br>
+                expect exceptional comfort, professional <br>
+                chauffers, and a seamless travel experience <br>
+                from start to finish.
+
+            </p>
+
+            <button class="btn-check" onclick="window.location.href='contact.html'">
+                                                            CHECK AVAILABILITY          
+                            </button>
+
+                             <footer>
+                    <style>
+                        footer{
+                            background: #0a0f14;
+                            border-top: 1px solid #1f2a33;
+                            padding: 40px 20px 20px;
+                            text-align: center;
+                            margin-top: 40px;
+                        }
+
+                        .footer-contact{
+                            margin: 20px 0;
+                        }
+
+                        .footer-contact a{
+                            color: white;
+                            text-decoration: none;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 10px;
+                            margin: 15px 0;
+                            font-size: 15px;
+                            font-weight: 500;
+                        }
+
+                        .footer-contact i{
+                            color: #ffcc00;
+                            font-size: 16px;
+                        }
+
+                        .copyright{
+                            color: #6b7682;
+                            font-size: 13px;
+                            margin: 20px 0;
+                        }
+
+                        .service-area{
+                            color: #6b7682;
+                            font-size: 12px;
+                            font-weight: 700;
+                            letter-spacing: 1.5px;
+                            margin-top: 20px;
+                            padding-top: 20px;
+                            border-top: 1px solid #1f2a33;
+                        }
+                    </style>
+
+            <div class="footer-contact">
+                <a href="tel:0681609017"><i class="fa-solid fa-phone"></i> 0681609071</a>
+                <a href="mailto:ngwako184@gmail.com"><i class="fa-solid fa-at"></i>ngwako184@gmail.com</a>
+
+            </div>
+
+            <p class="copyright"> 2026 Bana Ba Dinoko Transport. All rights reserved.
+
+            </p>
+            <p class="service-areas"> SERVING PRETORIA, JOHANNESBURG & SURROUNDING AREAS
+
+            </p>
+            </footer>
+  <a href="https://wa.me/27605809899" target="_blank" class="whatsapp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+                        
+        
+
+       
+
+                <script>
+                    function toggleMenu(){
+                        const menu = document.getElementById("menu");
+
+        if(menu.style.display === "block"){
+            menu.style.display = "none"
+        }
+        else{
+            menu.style.display ="block"
+        }
+                    }
+
+                      document.addEventListener("click", 
+                    function(event){
+                        const menu = document.getElementById("menu");
+                        const btn = document.querySelector(".menu-btn");
+                        if (!menu.contains(event.target)&& !btn.contains(event.target)){
+                            menu.style.display ="none"
+                        }
+                    });
+                </script>
+    
+</body>
+</html>

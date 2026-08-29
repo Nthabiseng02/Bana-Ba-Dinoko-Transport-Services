@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bana Ba Dinoko Transport</title>
+
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+        <style>
+          *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        img{
+            max-width: 100%;
+            height: auto;
+        }
+        body{
+            background: #0a0f14;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 0 20px;
+            overflow-x: hidden;
+            margin: 0;
+
+        }
+
+        header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            border-bottom: 1px solid #1f2a33;
+            position: relative;
+            flex-wrap: wrap;
+            
+        }
+
+        .logo{
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .logo i{
+            color: #ffcc00;
+            font-size: 20px;
+        }
+
+        .logo span{
+            color: #ffcc00 ;
+        }
+
+
+
+        .menu-btn{
+            background: #1a252f;
+            border: 1px solid #2f3d4a;
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: #ffcc00;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .dropdown-menu{
+    display: none;
+    position: absolute;  
+    top: 60px;
+    right: 5%;
+    padding: 15px ;
+    gap: 10px;
+    background: #1a252f;
+    flex-direction: column;
+    border-radius: 10px;
+
+}
+
+.dropdown-menu a {
+    display: block ;
+    padding: 12px 20px;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.dropdown-menu a:hover{
+    background: #ffcc00; 
+    color: #0a0f14;
+}
+
+
+ .container { padding: 30px; max-width: 900px; margin:  auto;  border-radius: 12px; backdrop-filter: blur(5px); }
+
+   .breadcrumb { font-size: 13px; color: #9aa4b2; margin-bottom: 15px;}
+  .breadcrumb span { color: #ffcc00; }
+
+ 
+
+.booking-step { max-width: 700px; margin: 0 auto; padding: 30px 20px; }
+.booking-step h2 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+.booking-step .sub { color: #94a3b8; font-size: 14px; line-height: 1.6; margin-bottom: 30px; }
+
+.progress { display: flex; align-items: center; justify-content: center; margin-bottom: 30px; }
+.step {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid #2f3d4a; background: #0a0f14;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; color: #94a3b8; font-size: 14px;
+}
+.step.done { background: #ffcc00; border-color: #ffcc00; color: #0a0f14; }
+.step.active { border-color: #ffcc00; color: #ffcc00; }
+.line { width: 60px; height: 2px; background: #2f3d4a; }
+
+.whatsapp {
+    position: fixed; bottom: 20px; right: 20px;
+    width: 55px; height: 55px; background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 28px; text-decoration: none;
+  }
+
+    .heading2 {
+      text-align: center;
+      color: white;
+      margin-bottom: 20px;
+    }
+    .section {
+      background: #0f172a;
+      border-left: 4px solid #FFD700;
+      padding: 15px 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+    .section h3 {
+      color: #FFD700;
+      margin: 0 0 10px 0;
+      font-size: 16px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed #334155;
+    }
+    .row:last-child { border-bottom: none; }
+    .label { color: #94a3b8; }
+    .value { color: white; font-weight: bold; }
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .button {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn-whatsapp {
+      background: #25D366;
+      color: white;
+    }
+    .btn-whatsapp:hover { background: #1ebe5a; }
+    .button-back {
+      background: #334155;
+      color: white;
+    }
+    .button-back:hover { background: #475569; }
+
+    .form-card{
+    background: #111a22;
+    border: 1px  solid #1f2a33;
+    border-radius: 16px;
+    padding: 24px;
+}
+.section{
+  background: #1a1a2e;
+  border-left: 4px solid #ffcc00;
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin-bottom: 18px;
+}
+
+.section h3{
+  color: #ffcc00;
+  font-size: 15px;
+  margin:  0 0 12px 0;
+  font-weight: 600;
+}
+
+.section h3 i{
+  margin-right: 8px;
+  color: #ffcc00;
+}
+
+.row{
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 7px 0;
+  border-bottom:  1px dashed #2a2a3f;
+  font-size: 13px;
+  align-items: center;
+}
+.row:last-child{
+  border-bottom: none;
+}
+
+.label{
+  color: #aaa;
+  font-weight: 400;
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.value{
+  color: white;
+  font-weight: 600;
+  text-align: right;
+  flex-shrink: 0;
+  max-width: 60%;
+  word-break: break-word;
+}
+ @media (max-width:480px){
+
+    header{
+        padding: 12px 15px;
+
+    }
+    .logo{
+        font-size: 13px;
+    }
+    .logo i{
+        font-size: 16px;
+    }
+    .section{
+      margin:  0 10px 18px 10px;
+    }
+    .row{
+      font-size: 12px;
+      gap: 10px;
+    }
+ }
+
+</style>
+</head>
+<body>
+    
+     <header>
+            <div class="logo">
+                <i class="fa-solid fa-car"></i>
+                Bana Ba Dinoko <span>Transport Services</span>
+            </div>
+            <button class="menu-btn" onclick="toggleMenu()"> <i class="fa-solid fa-bars"></i></button>
+
+            <div class="dropdown-menu" id="menu">
+                <a href="index.html">Home</a>
+                <a href="fleett.html">Fleet</a>
+                <a href="contact.html">Contact</a>
+
+            </div>
+        </header>
+                       <div class="container">
+
+    <div class="breadcrumb">Home > <span>Booking & Quote</span></div>
+
+    <section class="booking-step">
+  <h2>Book Now</h2>
+  <p class="sub">Seamless airport transfers designed around your arrival, with private and corporate travel available when you need more.</p>
+
+  <div class="progress">
+    <div class="step done">✓</div>
+    <div class="line"></div>
+    <div class="step done">✓</div>
+    <div class="line"></div>
+    <div class="step done">✓</div>
+    <div class="line"></div>
+    <div class="step active">4</div>
+  </div>
+
+                    <div class="form-card">
+
+        <h2 class="heading2"> <i class="fa-solid fa-clipboard-check"></i>Step 4: Review Your Booking</h2>
+
+<div id="reviewBox" style="border:1px solid #ccc; padding:15px; margin:10px 0;">
+</div>
+
+<div class="button-group">
+<button class="button btn-whatsapp" onclick="sendToWhatsApp()"> <i class="fa-brands fa-whatsapp"></i>Confirm & Send to WhatsApp </button>
+<button class="button button-back" onclick="window.location.href='step3.html'"> <i class="fa-solid fa-arrow-left"></i> Back</button>
+</div>
+
+</div>
+</section>
+</div>
+
+<div style="
+  max-width: 650px; 
+  margin: 25px auto 0 auto; 
+  background: #0a0f14; 
+  padding: 18px 25px; 
+  border-radius: 10px; 
+  border: 1px solid rgba(255,215,0,0.2);
+  margin-top: -2px;
+">
+  <div style="display: flex; align-items: center; margin-bottom: 10px; color: #ddd; font-size: 14px;">
+    <i class="fa-solid fa-circle-check" style="color: #FFD700; margin-right: 10px; font-size: 12px;"></i> No hidden fees
+  </div>
+  <div style="display: flex; align-items: center; margin-bottom: 10px; color: #ddd; font-size: 14px;">
+    <i class="fa-solid fa-circle-check" style="color: #FFD700; margin-right: 10px; font-size: 12px;"></i> Includes fuel & driver
+  </div>
+  <div style="display: flex; align-items: center; color: #ddd; font-size: 14px;">
+    <i class="fa-solid fa-circle-check" style="color: #FFD700; margin-right: 10px; font-size: 12px;"></i> Fixed rate — no surprises
+  </div>
+</div>
+
+
+
+
+
+
+   <footer>
+                    <style>
+                        footer{
+                            background: #0a0f14;
+                            border-top: 1px solid #1f2a33;
+                            padding: 40px 20px 20px;
+                            text-align: center;
+                            margin-top: 40px;
+                        }
+
+                        .footer-contact{
+                            margin: 20px 0;
+                        }
+
+                        .footer-contact a{
+                            color: white;
+                            text-decoration: none;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 10px;
+                            margin: 15px 0;
+                            font-size: 15px;
+                            font-weight: 500;
+                        }
+
+                        .footer-contact i{
+                            color: #ffcc00;
+                            font-size: 16px;
+                        }
+
+                        .copyright{
+                            color: #6b7682;
+                            font-size: 13px;
+                            margin: 20px 0;
+                        }
+
+                        .service-area{
+                            color: #6b7682;
+                            font-size: 12px;
+                            font-weight: 700;
+                            letter-spacing: 1.5px;
+                            margin-top: 20px;
+                            padding-top: 20px;
+                            border-top: 1px solid #1f2a33;
+                        }
+                    </style>
+
+
+
+            <div class="footer-contact">
+                <a href="tel:0681609017"><i class="fa-solid fa-phone"></i> 0681609071</a>
+                <a href="mailto:ngwako184@gmail.com"><i class="fa-solid fa-at"></i>ngwako184@gmail.com</a>
+
+            </div>
+
+            <p class="copyright"> 2026 Bana Ba Dinoko Transport. All rights reserved.
+
+            </p>
+            <p class="service-areas"> SERVING PRETORIA, JOHANNESBURG & SURROUNDING AREAS
+
+            </p>
+            </footer>
+  <a href="https://wa.me/27605809899" target="_blank" class="whatsapp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+          <script>
+             function get(key){
+
+                                return localStorage.getItem(key) || 'Not provided';
+}
+
+           
+                    function toggleMenu(){
+                        const menu = document.getElementById("menu");
+
+        if(menu.style.display === "block"){
+            menu.style.display = "none"
+        }
+        else{
+            menu.style.display ="block"
+        }
+                    }
+
+                      document.addEventListener("click", 
+                    function(event){
+                        const menu = document.getElementById("menu");
+                        const btn = document.querySelector(".menu-btn");
+                        if (!menu.contains(event.target)&& !btn.contains(event.target)){
+                            menu.style.display ="none"
+                        }
+                    });
+
+                   
+
+window.onload = function(){
+
+
+  const pickup = localStorage.getItem('pickup');
+  const dropoff = localStorage.getItem('dropoff');
+  const date = localStorage.getItem('date');
+  const time = localStorage.getItem('time');
+    const passengers = localStorage.getItem('passengers');
+  const serviceType = localStorage.getItem('serviceType');
+  const trailer = localStorage.getItem('trailer');
+  const vehicle = localStorage.getItem('vehicle');
+  const price = localStorage.getItem('price');
+  const name = localStorage.getItem('fullName');
+  const phone = localStorage.getItem('phone');
+  const email = localStorage.getItem('email');
+  const notes = localStorage.getItem('notes');
+
+
+  document.getElementById('reviewBox').innerHTML = `
+    <div class="section">
+      <h3><i class="fa-solid fa-route"></i> STEP 1: TRIP DETAILS</h3>
+      <div class="row"><span class="label">Pickup:</span> <span class="value">${get('pickup')}</span></div>
+      <div class="row"><span class="label">Drop-off:</span> <span class="value">${get('dropoff')}</span></div>
+      <div class="row"><span class="label">Date:</span> <span class="value">${get('date')}</span></div>
+      <div class="row"><span class="label">Time:</span> <span class="value">${get('time')}</span></div>
+      <div class="row"><span class="label">Passengers:</span> <span class="value">${get('passengers')}</span></div>
+      <div class="row"><span class="label">Service Type:</span> <span class="value">${get('serviceType')}</span></div>
+      <div class="row"><span class="label">Deep Bin Trailer:</span> <span class="value">${get('trailer')}</span></div>
+    </div>
+
+    <div class="section">
+      <h3><i class="fa-solid fa-car"></i> STEP 2: VEHICLE</h3>
+      <div class="row"><span class="label">Vehicle:</span> <span class="value">${get('vehicle')}</span></div>
+      <div class="row"><span class="label">Price:</span> <span class="value">R ${get('price')}</span></div>
+    </div>
+
+    <div class="section">
+      <h3><i class="fa-solid fa-user"></i> STEP 3: PERSONAL DETAILS</h3>
+      <div class="row"><span class="label">Name:</span> <span class="value">${get('fullName')}</span></div>
+      <div class="row"><span class="label">Phone:</span> <span class="value">${get('phone')}</span></div>
+      <div class="row"><span class="label">Email:</span> <span class="value">${get('email')}</span></div>
+      <div class="row"><span class="label">Notes:</span> <span class="value">${get('notes')}</span></div>
+    </div>
+  `;
+
+  
+}
+
+function sendToWhatsApp(){
+  const businessNumber = "27605809899";
+
+  const message = `🚖 *NEW BOOKING - Bana Ba Dinoko Transport*
+
+*STEP 1: TRIP DETAILS*
+Pickup: ${localStorage.getItem('pickup')}
+Drop-off: ${localStorage.getItem('dropoff')}
+Date: ${localStorage.getItem('date')} 
+Time: ${localStorage.getItem('time')}
+Passengers: ${localStorage.getItem('passengers')}
+Service: ${localStorage.getItem('serviceType')}
+Trailer: ${localStorage.getItem('trailer')}
+
+
+*STEP 2: VEHICLE*
+${localStorage.getItem('vehicle')} - R ${localStorage.getItem('price')}
+
+*STEP 3: PERSONAL DETAILS*
+Name: ${localStorage.getItem('fullName')}
+Phone: ${localStorage.getItem('phone')}
+Email: ${localStorage.getItem('email')}
+Notes: ${localStorage.getItem('notes')}`;
+
+  const url = `https://wa.me/${businessNumber}?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank');
+  
+  localStorage.clear(); 
+  alert("Booking sent! We will contact you soon.");
+}
+                </script>
+</body>
+</html>

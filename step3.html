@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bana Ba Dinoko Transport</title>
+
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+        <style>
+       *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        img{
+            max-width: 100%;
+            height: auto;
+        }
+        body{
+            background: #0a0f14;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 0 20px;
+            overflow-x: hidden;
+            margin: 0;
+
+        }
+
+        header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            border-bottom: 1px solid #1f2a33;
+            position: relative;
+            flex-wrap: wrap;
+            
+        }
+
+        .logo{
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .logo i{
+            color: #ffcc00;
+            font-size: 20px;
+        }
+
+        .logo span{
+            color: #ffcc00 ;
+        }
+
+
+
+        .menu-btn{
+            background: #1a252f;
+            border: 1px solid #2f3d4a;
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: #ffcc00;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .dropdown-menu{
+    display: none;
+    position: absolute;  
+    top: 60px;
+    right: 5%;
+    padding: 15px ;
+    gap: 10px;
+    background: #1a252f;
+    flex-direction: column;
+    border-radius: 10px;
+
+}
+
+.dropdown-menu a {
+    display: block ;
+    padding: 12px 20px;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.dropdown-menu a:hover{
+    background: #ffcc00; 
+    color: #0a0f14;
+}
+
+ 
+
+ .container { padding: 20px; max-width: 600px; margin: 0 auto; }
+
+  .breadcrumb { font-size: 13px; color: #9aa4b2; margin-bottom: 15px; }
+  .breadcrumb span { color: #ffcc00; }
+
+ 
+
+.booking-step { max-width: 700px; margin: 0 auto; padding: 30px 20px; }
+.booking-step h2 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+.booking-step .sub { color: #94a3b8; font-size: 14px; line-height: 1.6; margin-bottom: 30px; }
+
+.progress { display: flex; align-items: center; justify-content: center; margin-bottom: 30px; }
+.step {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid #2f3d4a; background: #0a0f14;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; color: #94a3b8; font-size: 14px;
+}
+.step.done { background: #ffcc00; border-color: #ffcc00; color: #0a0f14; }
+.step.active { border-color: #ffcc00; color: #ffcc00; }
+.line { width: 60px; height: 2px; background: #2f3d4a; }
+.line .done{ background: #ffcc00;}
+
+.form-card{
+    background: #111a22;
+    border: 1px  solid #1f2a33;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.card-header{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.card-header .icon{
+    color: #ffcc00;
+    font-size: 18px;
+}
+
+.card-header h3{
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.form-group{
+    margin-bottom: 18px;
+}
+
+.form-group label{
+    display: block;
+    color: #ffcc00;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.form-group input, .form-group textarea{
+    width: 100%;
+    background: #0a0f14;
+    border: 1px solid #2f3d4a;
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: white;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: #ffcc00;
+    box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.1);
+}
+
+.form-group input::placeholder, .form-group textarea::placeholder {
+    color: #475569;
+}
+
+.continue-btn{
+    background: #ffcc00;
+    color: #0a0f14;
+    border: none;
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.25);
+}
+
+.back-btn{
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    width: 100%;
+    padding: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.summary-card{
+    background: #111a22;
+    border: 1px solid #1f2a33;
+    border-radius: 16px;
+    padding: 24px;
+    color: white;
+    margin-top: 20px;
+
+}
+.cardd-header{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.cardd-header .icon{
+    color: #ffcc00;
+    font-size: 18px;
+
+}
+
+.cardd-header h3{
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.vehicle-disc{
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+.total-row{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #1f2a33;
+    padding-top: 16px;
+    margin-bottom: 16px;
+
+}
+
+.total-row h4{
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0;
+}
+
+
+
+.total-price{
+    color: #ffcc00;
+    font-size: 24px;
+    font-weight: 900;
+    margin: 0;
+}
+
+.features{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.features li{
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-bottom: 8px;
+
+}
+
+.features li::before{
+    content: "✓";
+    color: #ffcc00;
+    font-weight: 900;
+    margin-right: 8px;
+}
+.whatsapp {
+    position: fixed; bottom: 20px; right: 20px;
+    width: 55px; height: 55px; background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 28px; text-decoration: none;
+  }
+
+   @media (max-width:480px){
+
+    header{
+        padding: 12px 15px;
+
+    }
+    .logo{
+        font-size: 13px;
+    }
+    .logo i{
+        font-size: 16px;
+    }
+   }
+</style>
+</head>
+<body>
+    
+     <header>
+            <div class="logo">
+                <i class="fa-solid fa-car"></i>
+                Bana Ba Dinoko <span>Transport Services</span>
+            </div>
+            <button class="menu-btn" onclick="toggleMenu()"> <i class="fa-solid fa-bars"></i></button>
+
+            <div class="dropdown-menu" id="menu">
+                <a href="index.html">Home</a>
+                <a href="fleett.html">Fleet</a>
+                <a href="contact.html">Contact</a>
+
+            </div>
+        </header>
+
+         <div class="container">
+    <div class="breadcrumb">Home > <span>Booking & Quote</span></div>
+
+    <section id="step3" class="booking-step">
+  <h2>Book Now</h2>
+  <p class="sub">Seamless airport transfers designed around your arrival, with private and corporate travel available when you need more.</p>
+
+  <div class="progress">
+    <div class="step done">✓</div>
+    <div class="line"></div>
+    <div class="step done">✓</div>
+    <div class="line"></div>
+    <div class="step active">3</div>
+    <div class="line"></div>
+    <div class="step">4</div>
+  </div>
+            
+        <div class="form-card">
+            <div class="card-header">
+                <span class="icon"></span>
+                <h3>Step3: Personal Details</h3>
+            </div>
+
+                <div class="form-group">
+                <label>FULL NAME</label>
+                <input type="text" placeholder="John Smith"  id="fullName">
+
+
+                </div>
+                <div class="form-group">
+                <label>PRIMARY CONTACT NUMBER</label>
+                <input type="tel" placeholder="+27..."  id="phone">
+
+                <div class="form-group">
+                <label>EMAIL ADDRESS</label>
+                <input type="email" placeholder="johnsmith@email.com"  id="email">
+
+                </div>
+
+                </div>
+                <div class="form-group">
+                <label>ADDITIONAL NOTES / SPECIAL REQUIREMENTS</label>
+                <textarea placeholder="E.g flight number, child seat requirements, etc." rows="3" id="notes"></textarea>
+                </div>
+
+
+
+                <button class="continue-btn" onclick="saveStep3()">
+        Continue to Review <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+    
+
+        <button class="back-btn" onclick="window.location.href='booking.html'">
+           <i class="fa-solid fa-arrow-left"></i>Back to Vehicle Quotes
+          </button>
+
+
+
+
+
+
+        
+
+        </div>
+</section>
+</div>
+
+       
+
+   <footer>
+                    <style>
+                        footer{
+                            background: #0a0f14;
+                            border-top: 1px solid #1f2a33;
+                            padding: 40px 20px 20px;
+                            text-align: center;
+                            margin-top: 40px;
+                        }
+
+                        .footer-contact{
+                            margin: 20px 0;
+                        }
+
+                        .footer-contact a{
+                            color: white;
+                            text-decoration: none;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 10px;
+                            margin: 15px 0;
+                            font-size: 15px;
+                            font-weight: 500;
+                        }
+
+                        .footer-contact i{
+                            color: #ffcc00;
+                            font-size: 16px;
+                        }
+
+                        .copyright{
+                            color: #6b7682;
+                            font-size: 13px;
+                            margin: 20px 0;
+                        }
+
+                        .service-area{
+                            color: #6b7682;
+                            font-size: 12px;
+                            font-weight: 700;
+                            letter-spacing: 1.5px;
+                            margin-top: 20px;
+                            padding-top: 20px;
+                            border-top: 1px solid #1f2a33;
+                        }
+                    </style>
+
+            <div class="footer-contact">
+                <a href="tel:0681609017"><i class="fa-solid fa-phone"></i> 0681609071</a>
+                <a href="mailto:ngwako184@gmail.com"><i class="fa-solid fa-at"></i>ngwako184@gmail.com</a>
+
+            </div>
+
+            <p class="copyright"> 2026 Bana Ba Dinoko Transport. All rights reserved.
+
+            </p>
+            <p class="service-areas"> SERVING PRETORIA, JOHANNESBURG & SURROUNDING AREAS
+
+            </p>
+            </footer>
+  <a href="https://wa.me/27605809899" target="_blank" class="whatsapp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+
+          <script>
+                    function toggleMenu(){
+                        const menu = document.getElementById("menu");
+
+        if(menu.style.display === "block"){
+            menu.style.display = "none"
+        }
+        else{
+            menu.style.display ="block"
+        }
+                    }
+
+                      document.addEventListener("click", 
+                    function(event){
+                        const menu = document.getElementById("menu");
+                        const btn = document.querySelector(".menu-btn");
+                        if (!menu.contains(event.target)&& !btn.contains(event.target)){
+                            menu.style.display ="none"
+                        }
+                    });
+
+
+function saveStep3(){
+  localStorage.setItem('fullName', document.getElementById('fullName').value);
+  localStorage.setItem('phone', document.getElementById('phone').value);
+  localStorage.setItem('email', document.getElementById('email').value);
+  localStorage.setItem('notes', document.getElementById('notes').value);
+  window.location.href = "step4.html";
+}
+
+                </script>
+</body>
+</html>
